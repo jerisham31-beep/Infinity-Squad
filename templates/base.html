@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Placement AI{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% if not hide_nav %}
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-brain"></i> Placement AI</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a></li>
+            <li><a href="{{ url_for('profile') }}" {% if request.endpoint == 'profile' %}class="active"{% endif %}>Profile</a></li>
+            <li><a href="{{ url_for('predict') }}" {% if request.endpoint == 'predict' %}class="active"{% endif %}>Prediction</a></li>
+            <li><a href="{{ url_for('improvement') }}" {% if request.endpoint == 'improvement' %}class="active"{% endif %}>Analytics</a></li>
+            <li><a href="{{ url_for('resume_page') }}" {% if request.endpoint == 'resume_page' %}class="active"{% endif %}>Resume</a></li>
+            <li><a href="{{ url_for('career_page') }}" {% if request.endpoint == 'career_page' %}class="active"{% endif %}>Careers</a></li>
+            <li><a href="{{ url_for('companies_page') }}" {% if request.endpoint == 'companies_page' %}class="active"{% endif %}>Companies</a></li>
+            <li><a href="{{ url_for('explore') }}" {% if request.endpoint == 'explore' %}class="active"{% endif %}>Career AI</a></li>
+            <li><a href="{{ url_for('resources') }}" {% if request.endpoint == 'resources' %}class="active"{% endif %}>Resources</a></li>
+            {% if session.get('role') == 'admin' %}
+            <li><a href="{{ url_for('admin_dashboard') }}" {% if 'admin' in request.endpoint %}class="active"{% endif %}>Admin</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% include 'partials/flash.html' %}
+
+    {% block content %}{% endblock %}
+
+    {% if not hide_footer %}
+    <footer>&copy; 2026 AI Placement Analytics Platform — Predict &bull; Prepare &bull; Succeed</footer>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/counters.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

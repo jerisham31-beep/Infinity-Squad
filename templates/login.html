@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% set hide_nav = true %}
+{% set hide_footer = true %}
+{% block title %}Login — Placement AI{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-left">
+            <h1 style="font-size:2.5rem;margin-bottom:15px;">WELCOME BACK!</h1>
+            <p style="font-size:1.1rem;">Predict. Prepare. Succeed.</p>
+        </div>
+        <div class="auth-right">
+            <h2 style="text-align:center;margin-bottom:25px;font-size:2rem;">Login</h2>
+            <form action="{{ url_for('login_page') }}" method="POST">
+                <div class="form-group" style="margin-bottom:18px;">
+                    <label>Username</label>
+                    <input type="text" name="username" required>
+                </div>
+                <div class="form-group" style="margin-bottom:18px;">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group" style="margin-bottom:18px;">
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Login</button>
+                <p style="text-align:center;margin-top:20px;color:#aaa;">Don't have an account? <a href="{{ url_for('index') }}" style="color:#c56cff;">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

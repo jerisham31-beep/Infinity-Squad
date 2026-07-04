@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Placement Prediction — Placement AI{% endblock %}
+{% block head %}
+<style>
+.prediction-visual { display:flex; flex-direction:column; align-items:center; margin:30px 0; }
+.circle-chart { position:relative; width:200px; height:200px; }
+.circle-chart svg { width:100%; height:100%; }
+.circle-chart__background { fill:none; stroke:#222; stroke-width:3; }
+.circle-chart__circle { fill:none; stroke:url(#gradient); stroke-width:3; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dasharray 1.5s; }
+.chart-info { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+.chart-percentage { font-size:2.5rem; font-weight:800; }
+.metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin:24px 0; }
+.metric-box { background:rgba(22,22,22,0.8); border-radius:12px; padding:16px; text-align:center; border:1px solid rgba(197,108,255,0.15); }
+.metric-box .val { font-size:1.5rem; font-weight:700; color:#c56cff; }
+.metric-box .lbl { font-size:0.8rem; color:#aaa; margin-top:4px; }
+.details-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.card-strengths { border-top:3px solid #10b981; }
+.card-weaknesses { border-top:3px solid #f59e0b; }
+.card-risk { border-top:3px solid #ef4444; }
+@media(max-width:768px) { .details-grid { grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Placement Prediction Analysis</h1>
+        <p>Powered by {{ prediction.model_used }}{% if prediction.model_accuracy %} — Accuracy: {{ prediction.model_accuracy }}%{% endif %}</p>
+        <p style="margin-top:10px;font-size:0.9rem;color:#bbb;">
+            {{ profile.fullname }} | {{ profile.department }} | CGPA: {{ profile.cgpa }}
+        </p>
+    </div>
+
+    <div class="glass-card">
+        <div class="prediction-visual">
+            <div class="circle-chart">
+                <svg viewBox="0 0 36 36">
+                    <defs><linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8a2be2"/><stop offset="100%" stop-color="#c04cff"/></linearGradient></defs>
+                    <path class="circle-chart__background" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path id="circle-stroke" class="circle-chart__circle" stroke-dasharray="0,100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                </svg>
+                <div class="chart-info">
+                    <div class="chart-percentage" id="percentage-text">0%</div>
+                    <div style="color:#c56cff;font-size:0.85rem;font-weight:600;">{{ prediction.status }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-box"><div class="val">{{ prediction.confidence }}%</div><div class="lbl">Prediction Confidence</div></div>
+            <div class="metric-box"><div class="val">{{ prediction.career_readiness }}</div><div class="lbl">Career Readiness</div></div>
+            <div class="metric-box"><div class="val">{{ prediction.expected_salary }} LPA</div><div class="lbl">Expected Salary</div></div>
+            <div class="metric-box"><div class="val">{{ prediction.best_career_match }}</div><div class="lbl">Best Career Match</div></div>
+        </div>
+
+        {% if prediction.eligible_companies %}
+        <div style="margin:20px 0;padding:16px;background:rgba(138,43,226,0.1);border-radius:12px;">
+            <strong style="color:#c56cff;"><i class="fa-solid fa-building"></i> Eligible Companies:</strong>
+            <span style="color:#ddd;"> {{ prediction.eligible_companies | join(', ') }}</span>
+        </div>
+        {% endif %}
+
+        <div class="details-grid">
+            <div class="glass-card card-strengths">
+                <h3 style="color:#10b981;margin-bottom:12px;"><i class="fa-solid fa-circle-check"></i> Strengths</h3>
+                <ul style="list-style:none;">{% for s in prediction.strengths %}<li style="margin:8px 0;color:#ddd;"><i class="fa-solid fa-check" style="color:#10b981;margin-right:8px;"></i>{{ s }}</li>{% else %}<li style="color:#888;">No strengths detected yet.</li>{% endfor %}</ul>
+            </div>
+            <div class="glass-card card-weaknesses">
+                <h3 style="color:#f59e0b;margin-bottom:12px;"><i class="fa-solid fa-triangle-exclamation"></i> Weaknesses</h3>
+                <ul style="list-style:none;">{% for w in prediction.weaknesses %}<li style="margin:8px 0;color:#ddd;"><i class="fa-solid fa-arrow-right" style="color:#f59e0b;margin-right:8px;"></i>{{ w }}</li>{% else %}<li style="color:#10b981;">No major weaknesses!</li>{% endfor %}</ul>
+            </div>
+            {% if prediction.risk_factors %}
+            <div class="glass-card card-risk" style="grid-column:1/-1;">
+                <h3 style="color:#ef4444;margin-bottom:12px;"><i class="fa-solid fa-shield-halved"></i> Risk Factors</h3>
+                <ul style="list-style:none;">{% for r in prediction.risk_factors %}<li style="margin:8px 0;color:#ddd;">{{ r }}</li>{% endfor %}</ul>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="glass-card" style="margin-top:20px;border-left:4px solid #8a2be2;">
+            <h3 style="color:#c56cff;margin-bottom:12px;"><i class="fa-solid fa-lightbulb"></i> Personalized Suggestions</h3>
+            <ul style="list-style:none;">{% for rec in prediction.recommendations %}<li style="margin:10px 0;color:#ddd;"><i class="fa-solid fa-angles-right" style="color:#a855f7;margin-right:8px;"></i>{{ rec }}</li>{% endfor %}</ul>
+        </div>
+
+        <div class="btn-group" style="margin-top:24px;">
+            <a href="{{ url_for('profile') }}" class="btn btn-primary"><i class="fa-solid fa-pen"></i> Update Profile</a>
+            <a href="{{ url_for('improvement') }}" class="btn btn-secondary"><i class="fa-solid fa-chart-bar"></i> View Analytics</a>
+            <a href="{{ url_for('explore') }}" class="btn btn-secondary"><i class="fa-solid fa-robot"></i> Career AI</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const target = {{ prediction.score }};
+    setTimeout(() => document.getElementById('circle-stroke').setAttribute('stroke-dasharray', target + ', 100'), 100);
+    let count = 0;
+    const el = document.getElementById('percentage-text');
+    const iv = setInterval(() => {
+        if (count >= target) { clearInterval(iv); el.textContent = target + '%'; }
+        else { count++; el.textContent = count + '%'; }
+    }, 15);
+});
+</script>
+{% endblock %}

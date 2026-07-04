@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Improvement Analytics — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Student Improvement Dashboard</h1>
+        <p>Interactive analytics — updates when your profile changes</p>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card"><h3>Placement Probability</h3><canvas id="gaugeChart" height="200"></canvas></div>
+        <div class="chart-card"><h3>CGPA Trend</h3><canvas id="cgpaChart"></canvas></div>
+        <div class="chart-card"><h3>Semester GPA</h3><canvas id="semGpaChart"></canvas></div>
+        <div class="chart-card"><h3>Placement Distribution</h3><canvas id="placementPie"></canvas></div>
+        <div class="chart-card"><h3>Department-wise Placement</h3><canvas id="deptChart"></canvas></div>
+        <div class="chart-card"><h3>Internship Impact</h3><canvas id="internChart"></canvas></div>
+        <div class="chart-card"><h3>Certification Impact</h3><canvas id="certChart"></canvas></div>
+        <div class="chart-card"><h3>Coding Skills</h3><canvas id="codingChart"></canvas></div>
+        <div class="chart-card"><h3>Resume Score</h3><canvas id="resumeChart"></canvas></div>
+        <div class="chart-card"><h3>Attendance</h3><canvas id="attendanceChart"></canvas></div>
+        <div class="chart-card"><h3>Technical Skills</h3><canvas id="techChart"></canvas></div>
+        <div class="chart-card"><h3>Communication</h3><canvas id="commChart"></canvas></div>
+        <div class="chart-card"><h3>Aptitude Score</h3><canvas id="aptChart"></canvas></div>
+        <div class="chart-card"><h3>Weak Areas</h3><canvas id="weakChart"></canvas></div>
+        <div class="chart-card"><h3>Overall Performance</h3><canvas id="radarChart"></canvas></div>
+        <div class="chart-card"><h3>Placement Trend by Year</h3><canvas id="trendChart"></canvas></div>
+        <div class="chart-card"><h3>Company-wise Placement</h3><canvas id="companyChart"></canvas></div>
+        <div class="chart-card"><h3>Salary Prediction</h3><canvas id="salaryChart"></canvas></div>
+        <div class="chart-card"><h3>Skill Distribution</h3><canvas id="skillDistChart"></canvas></div>
+    </div>
+
+    <div class="glass-card" style="margin-top:30px;">
+        <h3 style="color:#c56cff;margin-bottom:16px;"><i class="fa-solid fa-route"></i> Student Progress Timeline</h3>
+        <div id="timeline" style="display:flex;gap:20px;flex-wrap:wrap;"></div>
+    </div>
+
+    <div class="glass-card" style="margin-top:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="color:#c56cff;"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Improvement Recommendations</h3>
+            <span class="badge badge-success">Progress: {{ progress }}%</span>
+        </div>
+        <div class="progress-bar-wrap" style="margin-bottom:20px;"><div class="progress-bar-fill" style="width:{{ progress }}%"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+            {% for rec in recommendations %}
+            <div style="background:rgba(22,22,22,0.8);padding:16px;border-radius:12px;border:1px solid #333;">
+                <h4 style="margin-bottom:8px;">{{ rec.title }}</h4>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <span class="badge {% if rec.priority == 'High' %}badge-danger{% else %}badge-warning{% endif %}">{{ rec.priority }}</span>
+                    <span class="badge badge-warning">{{ rec.difficulty }}</span>
+                </div>
+                <p style="color:#aaa;font-size:0.85rem;">Time: {{ rec.estimated_time }} | Impact: {{ rec.score_improvement }}</p>
+            </div>
+            {% else %}
+            <p style="color:#10b981;">Excellent! All improvement areas addressed.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function renderDashboardCharts(d) {
+    createGauge('gaugeChart', d.placement_probability || 0);
+    createChart('cgpaChart', 'line', ['Sem 1','Sem 2','Sem 3','Current'], d.cgpa_trend || []);
+    createChart('semGpaChart', 'bar', ['S1','S2','S3','S4'], d.semester_gpa || []);
+    createChart('placementPie', 'doughnut', ['Placed','Not Placed'], [d.placement_pie?.placed||65, d.placement_pie?.not_placed||35], { scales: {} });
+    createChart('deptChart', 'bar', Object.keys(d.department_placement||{}), Object.values(d.department_placement||{}));
+    createChart('internChart', 'bar', ['With Internship','Without'], [d.internship_impact?.with||82, d.internship_impact?.without||45]);
+    createChart('certChart', 'bar', ['With Cert','Without'], [d.certification_impact?.with||75, d.certification_impact?.without||52]);
+    createChart('codingChart', 'bar', Object.keys(d.coding_skills||{}), Object.values(d.coding_skills||{}));
+    createChart('resumeChart', 'bar', ['Resume Score'], [d.resume_score||60], { scales: { x: { display: false } } });
+    createChart('attendanceChart', 'bar', ['Attendance %'], [d.attendance||85], { scales: { x: { display: false } } });
+    createChart('techChart', 'bar', ['Technical'], [d.technical_skills||60], { scales: { x: { display: false } } });
+    createChart('commChart', 'bar', ['Communication'], [d.communication||50], { scales: { x: { display: false } } });
+    createChart('aptChart', 'bar', ['Aptitude'], [d.aptitude||50], { scales: { x: { display: false } } });
+    createChart('weakChart', 'bar', d.weak_areas||[], d.weak_areas?.map(()=>Math.random()*40+30)||[]);
+    createRadar('radarChart', Object.keys(d.radar||{}), Object.values(d.radar||{}));
+    createChart('trendChart', 'line', ['2022','2023','2024','2025','2026'], d.placement_trend||[]);
+    createChart('companyChart', 'pie', Object.keys(d.company_placement||{}), Object.values(d.company_placement||{}), { scales: {} });
+    createChart('salaryChart', 'line', ['Y1','Y2','Y3','Y4','Y5'], d.salary_prediction||[]);
+    createChart('skillDistChart', 'polarArea', Object.keys(d.skill_distribution||{}), Object.values(d.skill_distribution||{}), { scales: {} });
+    const tl = document.getElementById('timeline');
+    (d.timeline||[]).forEach(item => {
+        tl.innerHTML += `<div style="padding:12px 20px;border-radius:10px;background:${item.status==='done'?'rgba(16,185,129,0.2)':'rgba(245,158,11,0.2)'};border:1px solid ${item.status==='done'?'#10b981':'#f59e0b'};"><i class="fa-solid fa-${item.status==='done'?'check':'clock'}"></i> ${item.label}</div>`;
+    });
+}
+document.addEventListener('DOMContentLoaded', () => loadChartsFromAPI('{{ url_for("api_chart_data") }}'));
+</script>
+{% endblock %}

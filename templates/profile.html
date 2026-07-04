@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Student Profile — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Student Profile</h1>
+        <p>Complete your profile for accurate AI placement predictions</p>
+        {% if profile and profile.profile_completion %}
+        <div style="max-width:400px;margin:20px auto;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span>Profile Completion</span>
+                <span style="color:#c56cff;font-weight:700;">{{ profile.profile_completion }}%</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:{{ profile.profile_completion }}%"></div></div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="glass-card">
+        <form action="{{ url_for('save_profile') }}" method="POST" enctype="multipart/form-data" class="form-grid">
+            <div class="form-group"><label>Username</label><input type="text" name="username" value="{{ username }}" readonly></div>
+            <div class="form-group"><label>Full Name</label><input type="text" name="fullname" value="{{ profile.fullname if profile else '' }}" required></div>
+            <div class="form-group"><label>Register Number</label><input type="text" name="reg_no" value="{{ profile.reg_no if profile else '' }}" required></div>
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    {% for dept in ['CSE','IT','ECE','EEE','Mechanical','Civil','AIDS','AIML'] %}
+                    <option value="{{ dept }}" {% if profile and profile.department == dept %}selected{% endif %}>{{ dept }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Year of Study</label>
+                <select name="year_of_study" required>
+                    <option value="">Select Year</option>
+                    {% for y in [1,2,3,4] %}
+                    <option value="{{ y }}" {% if profile and profile.year_of_study|string == y|string %}selected{% endif %}>{{ y }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group"><label>CGPA</label><input type="number" step="0.01" min="0" max="10" name="cgpa" value="{{ profile.cgpa if profile else '' }}" required></div>
+            <div class="form-group"><label>Semester GPA</label><input type="number" step="0.01" min="0" max="10" name="semester_gpa" value="{{ profile.semester_gpa if profile else '' }}"></div>
+            <div class="form-group"><label>10th Percentage</label><input type="number" step="0.01" name="tenth_percentage" value="{{ profile.tenth_percentage if profile else '' }}" required></div>
+            <div class="form-group"><label>12th Percentage</label><input type="number" step="0.01" name="twelfth_percentage" value="{{ profile.twelfth_percentage if profile else '' }}" required></div>
+            <div class="form-group"><label>Backlogs</label><input type="number" min="0" name="backlogs" value="{{ profile.backlogs if profile else '0' }}" required></div>
+            <div class="form-group"><label>Attendance (%)</label><input type="number" step="0.1" min="0" max="100" name="attendance" value="{{ profile.attendance if profile else '85' }}"></div>
+            <div class="form-group"><label>Programming Languages</label><input type="text" name="programming_skills" value="{{ profile.programming_skills if profile else '' }}" placeholder="Python, Java, C++"></div>
+            <div class="form-group"><label>Programming Score (0-100)</label><input type="number" min="0" max="100" name="programming_score" value="{{ profile.programming_score if profile else '' }}"></div>
+            <div class="form-group full-width"><label>Technical Skills</label><textarea name="technical_skills" placeholder="ML, SQL, Web Development...">{{ profile.technical_skills if profile else '' }}</textarea></div>
+            <div class="form-group"><label>Technical Skill Score</label><input type="number" min="0" max="100" name="technical_skill_score" value="{{ profile.technical_skill_score if profile else '' }}"></div>
+            <div class="form-group full-width"><label>Soft Skills</label><textarea name="soft_skills" placeholder="Communication, Leadership...">{{ profile.soft_skills if profile else '' }}</textarea></div>
+            <div class="form-group"><label>Communication Score</label><input type="number" min="0" max="100" name="communication_score" value="{{ profile.communication_score if profile else '' }}"></div>
+            <div class="form-group"><label>Aptitude Score</label><input type="number" min="0" max="100" name="aptitude_score" value="{{ profile.aptitude_score if profile else '' }}"></div>
+            <div class="form-group"><label>Logical Reasoning</label><input type="number" min="0" max="100" name="logical_reasoning" value="{{ profile.logical_reasoning if profile else '' }}"></div>
+            <div class="form-group"><label>Leadership Score</label><input type="number" min="0" max="100" name="leadership_score" value="{{ profile.leadership_score if profile else '' }}"></div>
+            <div class="form-group full-width"><label>Projects</label><textarea name="projects">{{ profile.projects if profile else '' }}</textarea></div>
+            <div class="form-group full-width"><label>Internships</label><textarea name="internships">{{ profile.internships if profile else '' }}</textarea></div>
+            <div class="form-group full-width"><label>Hackathons</label><textarea name="hackathons">{{ profile.hackathons if profile else '' }}</textarea></div>
+            <div class="form-group full-width"><label>Certifications</label><textarea name="certifications">{{ profile.certifications if profile else '' }}</textarea></div>
+            <div class="form-group"><label>GitHub Profile</label><input type="url" name="github_url" value="{{ profile.github_url if profile else '' }}" placeholder="https://github.com/username"></div>
+            <div class="form-group"><label>LinkedIn Profile</label><input type="url" name="linkedin_url" value="{{ profile.linkedin_url if profile else '' }}" placeholder="https://linkedin.com/in/username"></div>
+            <div class="form-group full-width"><label>Resume Upload (PDF/DOCX)</label><input type="file" name="resume" accept=".pdf,.docx"></div>
+            <div class="form-group full-width" style="grid-column:1/-1;">
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

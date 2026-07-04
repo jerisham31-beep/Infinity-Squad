@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Welcome, {{ fullname or 'Student' }}!</h1>
+        <p>AI-Powered Placement Analytics Platform</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-users"></i>
+            <div class="stat-value" data-counter="{{ stats.total_students }}">0</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-bullseye"></i>
+            <div class="stat-value" data-counter="{{ stats.model_accuracy }}" data-suffix="%">0</div>
+            <div class="stat-label">Prediction Accuracy</div>
+        </div>
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-user-plus"></i>
+            <div class="stat-value" data-counter="{{ stats.registered_users }}">0</div>
+            <div class="stat-label">Students Registered</div>
+        </div>
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div class="stat-value" data-counter="{{ stats.avg_cgpa }}">0</div>
+            <div class="stat-label">Average CGPA</div>
+        </div>
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-file-lines"></i>
+            <div class="stat-value" data-counter="{{ stats.resume_analyzed }}">0</div>
+            <div class="stat-label">Resume Analysis Done</div>
+        </div>
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-chart-pie"></i>
+            <div class="stat-value" data-counter="{{ stats.placement_percentage }}" data-suffix="%">0</div>
+            <div class="stat-label">Placement Percentage</div>
+        </div>
+        <div class="stat-card glass-card">
+            <i class="fa-solid fa-signal"></i>
+            <div class="stat-value" data-counter="{{ stats.active_users }}">0</div>
+            <div class="stat-label">Active Users</div>
+        </div>
+    </div>
+
+    <div class="stats-grid" style="margin-top:10px;">
+        <div class="glass-card" style="text-align:center;">
+            <i class="fa-solid fa-user-graduate" style="font-size:2.5rem;color:#c56cff;margin-bottom:15px;"></i>
+            <h3>Student Profile</h3>
+            <p style="color:#aaa;margin:12px 0;">Manage academic info and skills</p>
+            <a href="{{ url_for('profile') }}" class="btn btn-primary">Open Profile</a>
+        </div>
+        <div class="glass-card" style="text-align:center;">
+            <i class="fa-solid fa-chart-line" style="font-size:2.5rem;color:#c56cff;margin-bottom:15px;"></i>
+            <h3>Placement Prediction</h3>
+            <p style="color:#aaa;margin:12px 0;">AI-driven placement probability</p>
+            <a href="{{ url_for('predict') }}" class="btn btn-primary">Predict</a>
+        </div>
+        <div class="glass-card" style="text-align:center;">
+            <i class="fa-solid fa-chart-bar" style="font-size:2.5rem;color:#c56cff;margin-bottom:15px;"></i>
+            <h3>Improvement Analytics</h3>
+            <p style="color:#aaa;margin:12px 0;">Interactive charts & progress</p>
+            <a href="{{ url_for('improvement') }}" class="btn btn-primary">View Analytics</a>
+        </div>
+        <div class="glass-card" style="text-align:center;">
+            <i class="fa-solid fa-robot" style="font-size:2.5rem;color:#c56cff;margin-bottom:15px;"></i>
+            <h3>Career AI Counselor</h3>
+            <p style="color:#aaa;margin:12px 0;">Personalized career guidance</p>
+            <a href="{{ url_for('explore') }}" class="btn btn-primary">Explore</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

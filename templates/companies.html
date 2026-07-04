@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Company Eligibility — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Company Eligibility Prediction</h1>
+        <p>Based on CGPA, backlogs, skills, resume, communication & aptitude scores</p>
+    </div>
+
+    <div style="display:grid;gap:20px;">
+        {% for company in companies %}
+        <div class="glass-card" style="border-left:4px solid {% if company.eligible %}#10b981{% else %}#ef4444{% endif %};">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>
+                    <h3>{{ company.name }} <span class="badge" style="background:rgba(138,43,226,0.2);color:#c56cff;">{{ company.type }}</span></h3>
+                    <span class="badge {% if company.eligible %}badge-success{% else %}badge-danger{% endif %}">
+                        {% if company.eligible %}Eligible{% else %}Not Eligible{% endif %} — {{ company.match_percentage }}% Match
+                    </span>
+                </div>
+            </div>
+            <p style="color:#ddd;margin:12px 0;">{{ company.reasons[0] }}</p>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.85rem;color:#aaa;">
+                <span>Min CGPA: {{ company.requirements.min_cgpa }}</span>
+                <span>Max Backlogs: {{ company.requirements.max_backlogs }}</span>
+                <span>Min Resume: {{ company.requirements.min_resume }}</span>
+                <span>Min Communication: {{ company.requirements.min_communication }}</span>
+                <span>Min Aptitude: {{ company.requirements.min_aptitude }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Administrator Dashboard</h1>
+        <p>Placement analytics and system overview</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><i class="fa-solid fa-users"></i><div class="stat-value" data-counter="{{ stats.total_students }}">0</div><div class="stat-label">Total Students</div></div>
+        <div class="stat-card"><i class="fa-solid fa-check-circle"></i><div class="stat-value" data-counter="{{ stats.placed_students }}">0</div><div class="stat-label">Placed Students</div></div>
+        <div class="stat-card"><i class="fa-solid fa-graduation-cap"></i><div class="stat-value" data-counter="{{ stats.avg_cgpa }}">0</div><div class="stat-label">Average CGPA</div></div>
+        <div class="stat-card"><i class="fa-solid fa-file-alt"></i><div class="stat-value" data-counter="{{ stats.avg_resume_score }}">0</div><div class="stat-label">Avg Resume Score</div></div>
+        <div class="stat-card"><i class="fa-solid fa-brain"></i><div class="stat-value" data-counter="{{ stats.model_accuracy }}" data-suffix="%">0</div><div class="stat-label">Prediction Accuracy</div></div>
+        <div class="stat-card"><i class="fa-solid fa-chart-pie"></i><div class="stat-value" data-counter="{{ stats.placement_percentage }}" data-suffix="%">0</div><div class="stat-label">Placement %</div></div>
+    </div>
+
+    <div class="btn-group" style="margin:24px 0;">
+        <a href="{{ url_for('admin_dataset') }}" class="btn btn-primary"><i class="fa-solid fa-database"></i> Dataset Management</a>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card"><h3>Department Distribution</h3><canvas id="deptChart"></canvas></div>
+        <div class="chart-card"><h3>Top Skills</h3><canvas id="skillsChart"></canvas></div>
+        <div class="chart-card"><h3>Company Distribution</h3><canvas id="companyChart"></canvas></div>
+    </div>
+
+    {% if stats.upload_history %}
+    <div class="glass-card" style="margin-top:24px;">
+        <h3 style="color:#c56cff;margin-bottom:16px;">Dataset Upload History</h3>
+        <table class="data-table">
+            <thead><tr><th>File</th><th>Total</th><th>Imported</th><th>Failed</th><th>Accuracy</th><th>By</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for h in stats.upload_history %}
+                <tr>
+                    <td>{{ h.filename }}</td><td>{{ h.total_records }}</td><td>{{ h.imported_records }}</td>
+                    <td>{{ h.failed_records }}</td><td>{{ h.model_accuracy }}%</td><td>{{ h.uploaded_by }}</td>
+                    <td>{{ h.uploaded_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dept = {{ stats.department_distribution | tojson }};
+    createChart('deptChart', 'bar', dept.map(d=>d.department), dept.map(d=>d.cnt));
+    const skills = {{ stats.top_skills | tojson }};
+    createChart('skillsChart', 'bar', skills.map(s=>s.skill), skills.map(s=>Math.round(s.score||0)));
+    const companies = {{ stats.company_distribution | tojson }};
+    createChart('companyChart', 'doughnut', companies.map(c=>c.company_type), companies.map(c=>c.cnt), { scales: {} });
+});
+</script>
+{% endblock %}

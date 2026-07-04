@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Dataset Management — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>Dataset Management</h1>
+        <p>Upload, train, download, and manage placement datasets</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value" data-counter="{{ stats.total_students }}">0</div><div class="stat-label">Total Records</div></div>
+        <div class="stat-card"><div class="stat-value" data-counter="{{ stats.placed_students }}">0</div><div class="stat-label">Placed</div></div>
+        <div class="stat-card"><div class="stat-value" data-counter="{{ stats.not_placed_students }}">0</div><div class="stat-label">Not Placed</div></div>
+        <div class="stat-card"><div class="stat-value" data-counter="{{ stats.avg_cgpa }}">0</div><div class="stat-label">Avg CGPA</div></div>
+        <div class="stat-card"><div class="stat-value" data-counter="{{ stats.avg_resume_score }}">0</div><div class="stat-label">Avg Resume Score</div></div>
+        <div class="stat-card"><div class="stat-value" data-counter="{{ stats.placement_percentage }}" data-suffix="%">0</div><div class="stat-label">Placement %</div></div>
+        <div class="stat-card"><div class="stat-value" data-counter="{{ quality }}" data-suffix="%">0</div><div class="stat-label">Dataset Quality</div></div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom:24px;">
+        <h3 style="color:#c56cff;margin-bottom:16px;"><i class="fa-solid fa-upload"></i> Upload Dataset (CSV / XLSX)</h3>
+        <form action="{{ url_for('admin_dataset_upload') }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group"><input type="file" name="dataset" accept=".csv,.xlsx" required></div>
+            <div class="btn-group" style="justify-content:flex-start;margin-top:12px;">
+                <button type="submit" name="action" value="upload" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Upload & Train</button>
+                <button type="submit" formaction="{{ url_for('admin_dataset_replace') }}" class="btn btn-secondary"><i class="fa-solid fa-rotate"></i> Replace Dataset</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="btn-group" style="margin-bottom:24px;">
+        <a href="{{ url_for('admin_dataset_download', format_type='csv') }}" class="btn btn-secondary"><i class="fa-solid fa-download"></i> Download CSV</a>
+        <a href="{{ url_for('admin_dataset_download', format_type='xlsx') }}" class="btn btn-secondary"><i class="fa-solid fa-file-excel"></i> Download Excel</a>
+        <form action="{{ url_for('admin_dataset_retrain') }}" method="POST" style="display:inline;"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-brain"></i> Retrain Model</button></form>
+        <form action="{{ url_for('admin_dataset_delete') }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete entire dataset and model?');"><button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Delete Dataset</button></form>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Admin</a>
+    </div>
+
+    {% if upload_result %}
+    <div class="glass-card" style="margin-bottom:24px;border-left:4px solid #10b981;">
+        <h3 style="color:#10b981;margin-bottom:12px;">Upload Summary</h3>
+        <p>Total: {{ upload_result.total_records }} | Imported: {{ upload_result.imported_records }} | Failed: {{ upload_result.failed_records }}</p>
+        {% if upload_result.errors %}<ul>{% for e in upload_result.errors %}<li style="color:#f59e0b;">{{ e }}</li>{% endfor %}</ul>{% endif %}
+        {% if train_result and train_result.success %}<p style="color:#10b981;margin-top:8px;">Model trained — Accuracy: {{ train_result.accuracy }}%</p>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if missing_values %}
+    <div class="glass-card">
+        <h3 style="color:#f59e0b;margin-bottom:12px;">Missing Values Summary</h3>
+        <table class="data-table"><thead><tr><th>Column</th><th>Missing Count</th></tr></thead>
+        <tbody>{% for col, cnt in missing_values.items() %}<tr><td>{{ col }}</td><td>{{ cnt }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+    {% endif %}
+
+    <div class="charts-grid" style="margin-top:24px;">
+        <div class="chart-card"><h3>Department Distribution</h3><canvas id="deptChart"></canvas></div>
+        <div class="chart-card"><h3>Placement Split</h3><canvas id="placeChart"></canvas></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dept = {{ stats.department_distribution | tojson }};
+    createChart('deptChart', 'bar', dept.map(d=>d.department), dept.map(d=>d.cnt));
+    createChart('placeChart', 'doughnut', ['Placed','Not Placed'], [{{ stats.placed_students }}, {{ stats.not_placed_students }}], { scales: {} });
+});
+</script>
+{% endblock %}

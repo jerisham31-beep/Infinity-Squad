@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Resources & Quiz - Placement AI</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4b0082,#8a2be2,#1a001f);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* Navbar */
+.navbar{
+    width:100%;
+    height:70px;
+    background:#111;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#c56cff;
+}
+
+.navbar ul{
+    display:flex;
+    list-style:none;
+}
+
+.navbar ul li{
+    margin-left:30px;
+}
+
+.navbar ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.navbar ul li a:hover{
+    color:#c56cff;
+}
+
+/* Container */
+.container{
+    width:90%;
+    max-width:1050px;
+    margin:40px auto;
+    background:#111;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.header h1{
+    font-size:38px;
+    color:#c56cff;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#ccc;
+    font-size:16px;
+}
+
+/* Tab Navigation */
+.tab-navigation{
+    display:flex;
+    border-bottom:2px solid #222;
+    margin-bottom:30px;
+    gap:10px;
+}
+
+.tab-btn{
+    background:none;
+    border:none;
+    color:#888;
+    font-size:16px;
+    font-weight:600;
+    padding:12px 24px;
+    cursor:pointer;
+    transition:.3s;
+    border-bottom:3px solid transparent;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.tab-btn:hover{
+    color:#c56cff;
+}
+
+.tab-btn.active{
+    color:#c56cff;
+    border-bottom-color:#c56cff;
+}
+
+/* Tab Content Pane */
+.tab-pane{
+    display:none;
+}
+
+.tab-pane.active{
+    display:block;
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Roadmap Grid */
+.roadmap-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:25px;
+}
+
+.resource-card{
+    background:#161616;
+    border-radius:18px;
+    padding:25px;
+    border:1px solid #222;
+    transition:.3s;
+}
+
+.resource-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(138,43,226,.15);
+    border-color:#8a2be2;
+}
+
+.resource-card h3{
+    color:#c56cff;
+    font-size:20px;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.resource-card p{
+    color:#bbb;
+    font-size:14px;
+    line-height:20px;
+    margin-bottom:20px;
+}
+
+.resource-card ul{
+    list-style:none;
+    margin-bottom:20px;
+}
+
+.resource-card ul li{
+    margin-bottom:10px;
+    font-size:13.5px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#ddd;
+}
+
+.resource-card ul li i{
+    color:#8a2be2;
+}
+
+.resource-card a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#c56cff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    transition:.3s;
+}
+
+.resource-card a:hover{
+    color:white;
+    gap:10px;
+}
+
+/* FAQ Accordion */
+.accordion-item{
+    background:#161616;
+    border-radius:12px;
+    margin-bottom:15px;
+    border:1px solid #222;
+    overflow:hidden;
+}
+
+.accordion-header{
+    width:100%;
+    background:none;
+    border:none;
+    text-align:left;
+    padding:18px 25px;
+    color:white;
+    font-size:15.5px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.3s;
+}
+
+.accordion-header:hover{
+    background:#1d1d1d;
+    color:#c56cff;
+}
+
+.accordion-header i{
+    font-size:14px;
+    color:#8a2be2;
+    transition:.3s;
+}
+
+.accordion-header.active i{
+    transform:rotate(180deg);
+}
+
+.accordion-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.3s ease-out;
+    background:#111;
+}
+
+.accordion-body{
+    padding:20px 25px;
+    color:#ccc;
+    font-size:14.5px;
+    line-height:22px;
+    border-top:1px solid #222;
+}
+
+/* Quiz Box Styling */
+.quiz-box{
+    background:#161616;
+    border-radius:18px;
+    padding:35px;
+    border:1px solid #222;
+    max-width:800px;
+    margin:0 auto;
+}
+
+.quiz-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #222;
+    padding-bottom:15px;
+    margin-bottom:25px;
+}
+
+.quiz-progress{
+    color:#c56cff;
+    font-weight:600;
+}
+
+.quiz-timer{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#aaa;
+}
+
+.question-text{
+    font-size:18px;
+    line-height:26px;
+    margin-bottom:25px;
+    color:white;
+}
+
+.options-list{
+    list-style:none;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.option-btn{
+    width:100%;
+    background:#222;
+    border:1px solid #333;
+    padding:14px 20px;
+    border-radius:12px;
+    color:#ddd;
+    font-size:14.5px;
+    text-align:left;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.option-btn:hover{
+    border-color:#8a2be2;
+    background:#1f1f1f;
+    color:white;
+}
+
+.option-btn.selected{
+    background:rgba(138,43,226,0.15);
+    border-color:#8a2be2;
+    color:#c56cff;
+    font-weight:600;
+}
+
+.option-btn.correct{
+    background:rgba(16,185,129,0.15);
+    border-color:#10b981;
+    color:#10b981;
+    font-weight:600;
+}
+
+.option-btn.wrong{
+    background:rgba(239,68,68,0.15);
+    border-color:#ef4444;
+    color:#ef4444;
+    font-weight:600;
+}
+
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.btn-quiz{
+    padding:12px 24px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-next{
+    background:linear-gradient(to right,#8a2be2,#c04cff);
+    color:white;
+}
+
+.btn-next:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 15px rgba(138,43,226,.4);
+}
+
+.explanation-box{
+    margin-top:20px;
+    background:rgba(197,108,255,0.08);
+    border-radius:10px;
+    padding:15px;
+    border-left:4px solid #c56cff;
+    font-size:13.5px;
+    line-height:20px;
+    display:none;
+}
+
+/* Results Box */
+.results-box{
+    display:none;
+    text-align:center;
+    padding:30px 10px;
+}
+
+.results-box h2{
+    font-size:32px;
+    color:#c56cff;
+    margin-bottom:15px;
+}
+
+.score-display{
+    font-size:55px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color:white;
+}
+
+.score-display span{
+    color:#10b981;
+}
+
+.feedback-text{
+    font-size:16px;
+    color:#ddd;
+    margin-bottom:30px;
+    line-height:24px;
+}
+
+/* Footer styling */
+footer{
+    background:#111;
+    color:#aaa;
+    text-align:center;
+    padding:20px;
+    margin-top:auto;
+}
+
+@media(max-width:768px){
+    .tab-navigation{
+        flex-wrap:wrap;
+    }
+    .tab-btn{
+        flex:1;
+        text-align:center;
+        justify-content:center;
+        font-size:14px;
+        padding:10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">Placement AI</div>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/predict">Prediction</a></li>
+        <li><a href="/explore">Career AI</a></li>
+        <li><a href="/resources">Resources</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+
+    <div class="header">
+        <h1>Placement Preparation Center</h1>
+        <p>Curated path roadmaps, Interview Questions, and core subject Practice Quiz</p>
+    </div>
+
+    <!-- Tab navigation -->
+    <div class="tab-navigation">
+        <button class="tab-btn active" onclick="switchTab(event, 'roadmaps')"><i class="fa-solid fa-map"></i> Roadmaps & Guides</button>
+        <button class="tab-btn" onclick="switchTab(event, 'faqs')"><i class="fa-solid fa-circle-question"></i> Interview Q&As</button>
+        <button class="tab-btn" onclick="switchTab(event, 'quiz')"><i class="fa-solid fa-graduation-cap"></i> Practice Quiz</button>
+    </div>
+
+    <!-- TAB 1: ROADMAPS -->
+    <div id="roadmaps" class="tab-pane active">
+        <div class="roadmap-grid">
+            <!-- card 1 -->
+            <div class="resource-card">
+                <h3><i class="fa-solid fa-code"></i> Software Development</h3>
+                <p>Learn core algorithms, software architecture, object-oriented concepts, and clean coding paradigms.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle-play"></i> DSA Playlist (Striver / babbar)</li>
+                    <li><i class="fa-solid fa-book"></i> OOPs Concepts Guide</li>
+                    <li><i class="fa-solid fa-file-invoice"></i> System Design Basics</li>
+                </ul>
+                <a href="https://roadmap.sh/computer-science" target="_blank">View Roadmap <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- card 2 -->
+            <div class="resource-card">
+                <h3><i class="fa-brands fa-react"></i> Web Development</h3>
+                <p>Master modern web stacks (MERN/Django) to build robust database-driven responsive web apps.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle-play"></i> JavaScript / ES6 Tutorial</li>
+                    <li><i class="fa-solid fa-book"></i> Node.js & Express API Guide</li>
+                    <li><i class="fa-solid fa-file-invoice"></i> React Hooks & State Docs</li>
+                </ul>
+                <a href="https://roadmap.sh/full-stack" target="_blank">View Roadmap <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- card 3 -->
+            <div class="resource-card">
+                <h3><i class="fa-solid fa-brain"></i> AI & Data Science</h3>
+                <p>Explore statistical math models, Pandas data preparation pipelines, and Scikit-Learn algorithms.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle-play"></i> Python for Data Analysis</li>
+                    <li><i class="fa-solid fa-book"></i> ML Heuristics (Andrew Ng)</li>
+                    <li><i class="fa-solid fa-file-invoice"></i> SQL Database cheatsheet</li>
+                </ul>
+                <a href="https://roadmap.sh/ai-data-scientist" target="_blank">View Roadmap <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: INTERVIEW Q&AS -->
+    <div id="faqs" class="tab-pane">
+        <!-- Q1 -->
+        <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+                Q1: What is the difference between Method Overloading and Method Overriding in OOP?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <strong>Method Overloading:</strong> Occurs when multiple methods in the *same class* share the same name but have different parameter lists (compile-time polymorphism).<br><br>
+                    <strong>Method Overriding:</strong> Occurs when a subclass provides a *specific implementation* for a method that is already defined in its parent class (run-time polymorphism).
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+                Q2: What is normalization in databases and why is it used?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    Normalization is the process of structuring a relational database in accordance with a series of normal forms (1NF, 2NF, 3NF, BCNF) in order to:
+                    <br>1. **Reduce data redundancy** (repetition).
+                    <br>2. **Prevent anomalies** (Insert, Update, Delete inconsistencies).
+                    <br>It breaks tables into smaller tables and links them using references (foreign keys).
+                </div>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+                Q3: Explain the ACID properties of database transactions.
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    ACID stands for:
+                    <br>- **Atomicity**: The transaction must complete fully, or not execute at all (all or nothing).
+                    <br>- **Consistency**: Transaction changes must transition the database from one valid state to another.
+                    <br>- **Isolation**: Multiple concurrent transactions must execute without interfering with each other.
+                    <br>- **Durability**: Once a transaction is committed, its changes survive system crashes.
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+                Q4: What is the difference between a Process and a Thread?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    - **Process**: A process is an independent executing program that has its own isolated memory space allocated by the operating system. It is heavy and requires high context-switching costs.
+                    <br>- **Thread**: A thread is a lightweight segment of execution within a parent process. Multiple threads share the parent process's memory space, code, and resources, leading to faster context switching and shared concurrency.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: PRACTICE QUIZ -->
+    <div id="quiz" class="tab-pane">
+        
+        <div class="quiz-box" id="quiz-wrapper">
+            <div class="quiz-header">
+                <span class="quiz-progress" id="quiz-progress-text">Question 1 of 10</span>
+                <span class="quiz-timer"><i class="fa-solid fa-clock"></i> Practice Mode</span>
+            </div>
+
+            <div class="question-text" id="question-el">
+                <!-- question text gets dynamically set -->
+            </div>
+
+            <ul class="options-list" id="options-el">
+                <!-- options get dynamically set -->
+            </ul>
+
+            <div class="explanation-box" id="explanation-el">
+                <!-- explanation text -->
+            </div>
+
+            <div class="quiz-footer">
+                <div></div>
+                <button class="btn-quiz btn-next" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results box -->
+        <div class="quiz-box results-box" id="results-wrapper">
+            <h2>Quiz Results</h2>
+            <div class="score-display"><span id="score-val">0</span> / 10</div>
+            <p class="feedback-text" id="feedback-val">
+                You've completed the practice session! Let's see your results.
+            </p>
+            <button class="btn-quiz btn-next" onclick="restartQuiz()"><i class="fa-solid fa-rotate-left"></i> Restart Practice Quiz</button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 AI Student Placement Prediction & Career Guidance System
+</footer>
+
+<!-- JS Logic for Tabs, FAQ Accordion and Quiz -->
+<script>
+    // Tab switching
+    function switchTab(evt, tabId) {
+        // Hide all panes
+        const panes = document.getElementsByClassName("tab-pane");
+        for(let i=0; i<panes.length; i++) {
+            panes[i].classList.remove("active");
+        }
+
+        // Deactivate all buttons
+        const buttons = document.getElementsByClassName("tab-btn");
+        for(let i=0; i<buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+
+        // Activate matching pane and tab button
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // FAQ Accordion
+    function toggleAccordion(element) {
+        element.classList.toggle("active");
+        const panel = element.nextElementSibling;
+        if(panel.style.maxHeight) {
+            panel.style.maxHeight = null;
+        } else {
+            panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+    }
+
+    // Practice Quiz Questions Array
+    const quizData = [
+        {
+            q: "Which data structure operates on a LIFO (Last In First Out) basis?",
+            a: ["Queue", "Stack", "Linked List", "Binary Tree"],
+            correct: 1,
+            exp: "A Stack inserts and removes items from the same end, meaning the last item added (Push) is the first item removed (Pop), conforming to LIFO."
+        },
+        {
+            q: "Which SQL clause is used to filter records in a group or aggregate function?",
+            a: ["WHERE", "HAVING", "GROUP BY", "ORDER BY"],
+            correct: 1,
+            exp: "The HAVING clause was added to SQL because the WHERE keyword could not be used with aggregate functions (like SUM, COUNT, AVG). HAVING filters aggregated groups."
+        },
+        {
+            q: "What is a primary key that consists of more than one column called?",
+            a: ["Foreign Key", "Composite Key", "Candidate Key", "Super Key"],
+            correct: 1,
+            exp: "A Composite Key is a combination of two or more columns in a table that can be used to uniquely identify each row, serving as the primary key."
+        },
+        {
+            q: "Which OOP concept allows a class to have multiple methods with the same name but different parameters?",
+            a: ["Method Overriding", "Method Overloading", "Encapsulation", "Inheritance"],
+            correct: 1,
+            exp: "Method Overloading allows multiple methods within the same class to share the same name, as long as their parameter lists are distinct (compile-time polymorphism)."
+        },
+        {
+            q: "What is a condition where two or more processes are blocked forever, waiting for each other?",
+            a: ["Starvation", "Deadlock", "Segmentation", "Paging"],
+            correct: 1,
+            exp: "A Deadlock occurs when processes hold resources while waiting for resources held by other processes, creating a circular dependance that stalls execution."
+        },
+        {
+            q: "What is the worst-case time complexity of Quick Sort?",
+            a: ["O(N log N)", "O(N^2)", "O(N)", "O(log N)"],
+            correct: 1,
+            exp: "Quick Sort worst-case complexity is O(N^2), which happens when the pivot chosen is consistently the smallest or largest element (e.g. sorted arrays)."
+        },
+        {
+            q: "Which keyword is used to access parent class members (methods or constructor) in Python or Java?",
+            a: ["this", "super", "parent", "self"],
+            correct: 1,
+            exp: "The super keyword (or super() function) is a referencing proxy that allows subclasses to delegate calls to constructor or overridden methods of their parent class."
+        },
+        {
+            q: "Which SQL JOIN returns all records when there is a match in either left or right table?",
+            a: ["Inner Join", "Full Outer Join", "Left Join", "Right Join"],
+            correct: 1,
+            exp: "A Full Outer Join combines both Left and Right outer joins, returning all matching and non-matching rows from both databases, filling unmapped cells with NULLs."
+        },
+        {
+            q: "What does REST stand for in web API architecture?",
+            a: ["Resource Extent State Transfer", "Representational State Transfer", "Request Status Transfer", "Remote Execution Service Type"],
+            correct: 1,
+            exp: "REST (Representational State Transfer) is an architectural style defining constraints for creating web services, standardizing HTTP verbs (GET, POST, PUT, DELETE)."
+        },
+        {
+            q: "Which protocol is used for securely transmitting web data over the internet using SSL/TLS encryption?",
+            a: ["HTTP", "HTTPS", "FTP", "SMTP"],
+            correct: 1,
+            exp: "HTTPS (HyperText Transfer Protocol Secure) encrypts communication channels using SSL/TLS protocols to protect data transfers against eavesdropping or tampering."
+        }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let selectedAns = null;
+
+    // Load Quiz Question
+    function loadQuestion() {
+        // Reset states
+        selectedAns = null;
+        document.getElementById("next-btn").disabled = true;
+        document.getElementById("explanation-el").style.display = "none";
+
+        const data = quizData[currentQ];
+        
+        // Progress text
+        document.getElementById("quiz-progress-text").innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+        
+        // Question text
+        document.getElementById("question-el").innerText = data.q;
+        
+        // Options
+        const optionsEl = document.getElementById("options-el");
+        optionsEl.innerHTML = "";
+        data.a.forEach((opt, idx) => {
+            const li = document.createElement("li");
+            li.innerHTML = `<button class="option-btn" onclick="selectOption(this, ${idx})">${opt}</button>`;
+            optionsEl.appendChild(li);
+        });
+    }
+
+    function selectOption(btn, idx) {
+        if (selectedAns !== null) return; // Answer already locked
+
+        selectedAns = idx;
+        const currentCorrect = quizData[currentQ].correct;
+        const options = document.getElementsByClassName("option-btn");
+
+        // Style buttons
+        if (selectedAns === currentCorrect) {
+            btn.classList.add("correct");
+            score++;
+        } else {
+            btn.classList.add("wrong");
+            options[currentCorrect].classList.add("correct"); // Highlight the correct answer
+        }
+
+        // Show Explanation
+        const expEl = document.getElementById("explanation-el");
+        expEl.innerHTML = `<strong>Explanation:</strong> ${quizData[currentQ].exp}`;
+        expEl.style.display = "block";
+
+        // Enable next button
+        document.getElementById("next-btn").disabled = false;
+        
+        if (currentQ === quizData.length - 1) {
+            document.getElementById("next-btn").innerText = "Finish Quiz";
+        } else {
+            document.getElementById("next-btn").innerText = "Next Question";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentQ < quizData.length - 1) {
+            currentQ++;
+            loadQuestion();
+        } else {
+            // Show Results
+            document.getElementById("quiz-wrapper").style.display = "none";
+            const resultsEl = document.getElementById("results-wrapper");
+            resultsEl.style.display = "block";
+            
+            document.getElementById("score-val").innerText = score;
+            
+            // Set Feedback message
+            const feedbackEl = document.getElementById("feedback-val");
+            if (score >= 9) {
+                feedbackEl.innerHTML = "🏆 <strong>Outstanding!</strong> You have exceptional core computer science foundations. You are highly prepared for technical screening rounds.";
+            } else if (score >= 7) {
+                feedbackEl.innerHTML = "🌟 <strong>Great job!</strong> You have a strong grasp of CS concepts. Brush up on your weak topics to achieve full readiness.";
+            } else if (score >= 5) {
+                feedbackEl.innerHTML = "👍 <strong>Good effort!</strong> You scored average. Revisit roadmaps, revise interview Q&As, and try again to improve.";
+            } else {
+                feedbackEl.innerHTML = "📚 <strong>Needs Focus!</strong> Focus on reading the resources and interview Q&As, as technical screening tests require strong fundamentals.";
+            }
+        }
+    }
+
+    function restartQuiz() {
+        currentQ = 0;
+        score = 0;
+        document.getElementById("results-wrapper").style.display = "none";
+        document.getElementById("quiz-wrapper").style.display = "block";
+        document.getElementById("next-btn").innerText = "Next Question";
+        loadQuestion();
+    }
+
+    // Initial load
+    loadQuestion();
+</script>
+</body>
+</html>

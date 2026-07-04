@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Career Recommendations — Placement AI{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>AI Career Recommendations</h1>
+        <p>Personalized career paths based on your skills and profile</p>
+    </div>
+
+    <div style="display:grid;gap:24px;">
+        {% for career in careers %}
+        <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:16px;">
+                <div>
+                    <h3 style="font-size:1.3rem;margin-bottom:6px;">{{ career.name }}</h3>
+                    <span class="badge badge-success">{{ career.match_percentage }}% Match</span>
+                    <span style="color:#aaa;margin-left:10px;">Expected: {{ career.expected_salary }}</span>
+                </div>
+                <div class="progress-bar-wrap" style="width:200px;">
+                    <div class="progress-bar-fill" style="width:{{ career.match_percentage }}%"></div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+                <div>
+                    <strong style="color:#10b981;">Current Skills</strong>
+                    <p style="color:#ddd;margin-top:6px;">{{ career.current_skills | join(', ') or 'None listed' }}</p>
+                </div>
+                <div>
+                    <strong style="color:#f59e0b;">Missing Skills</strong>
+                    <p style="color:#ddd;margin-top:6px;">{{ career.missing_skills | join(', ') or 'All covered!' }}</p>
+                </div>
+                <div>
+                    <strong style="color:#c56cff;">Learning Roadmap</strong>
+                    <ul style="color:#ddd;margin-top:6px;padding-left:18px;">{% for step in career.learning_roadmap %}<li>{{ step }}</li>{% endfor %}</ul>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
